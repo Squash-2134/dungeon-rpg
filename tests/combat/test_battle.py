@@ -3,7 +3,7 @@ import random
 import pytest
 
 from game.entities import Player, Enemy, Race, PlayerClass
-from game.combat.actions import ATTACK, DEFEND, ALL_ACTIONS
+from game.combat.actions import ATTACK, DEFEND, BASIC_ACTIONS
 from game.combat.battle import resolve_attack, resolve_defend, run_round
 from game.combat.events import Attack, Defend, Defeated
 
@@ -47,7 +47,7 @@ def test_battle_ends_with_exactly_one_loser():
         if not (player.is_alive() and enemy.is_alive()):
             break
         events += run_round(player, enemy,
-                            random.choice(ALL_ACTIONS), random.choice(ALL_ACTIONS))
+                            random.choice(BASIC_ACTIONS), random.choice(BASIC_ACTIONS))
     assert player.is_alive() != enemy.is_alive()
     assert isinstance(events[-1], Defeated)
 

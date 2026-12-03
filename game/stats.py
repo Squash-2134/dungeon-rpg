@@ -10,3 +10,7 @@ PLAYER_STATS = COMBAT_STATS + WORLD_STATS
 # Stats the player can put their starting points into.
 # (Reputation is earned in the game, so it's left out.)
 SPENDABLE_STATS = COMBAT_STATS + ("luck",)
+
+# Stats that buffs and debuffs are allowed to change during a fight.
+# (Health and mana are left out: they are pools that get used up, not strengths.)
+MODIFIABLE_STATS = ("strength", "fortitude", "arcane", "wisdom", "speed")

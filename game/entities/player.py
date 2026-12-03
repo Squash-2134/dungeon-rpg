@@ -1,10 +1,12 @@
+from game.entities.combatant import Combatant
 from game.stats import PLAYER_STATS, SPENDABLE_STATS
 
-class Player:
+
+class Player(Combatant):
     def __init__(self, name, pronouns, race, player_class):
+        super().__init__(race)
         self.name = name
         self.pronouns = pronouns
-        self.race = race
         self.player_class = player_class
         self.level = 1
 
@@ -30,12 +32,3 @@ class Player:
             raise ValueError("Not enough stat points")
         self.allocated_stat_points[stat_name] += amount
         self.stat_points -= amount
-
-    def take_damage(self, amount):
-        self.current_health = max(0, self.current_health - amount)
-
-    def restore_mana(self, amount):
-        self.current_mana = min(self.get_stat("mana"), self.current_mana + amount)
-
-    def is_alive(self):
-        return self.current_health > 0
