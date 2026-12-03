@@ -1,0 +1,54 @@
+{
+    "adaptability": {
+        "name": "Adaptability",
+        "description": "Study the enemy's fighting style, lowering their strength by 25% for 3 rounds.",
+        "mana_cost": 10,
+        "cooldown": 4,
+        "target": "opponent",
+        "effects": [
+            {
+                "type": "apply_status",
+                "status_id": "adapted_to",
+                "name": "Outread",
+                "duration": 3,
+                "modifiers": {"strength": 0.75}
+            }
+        ]
+    },
+    "nature's_blessing": {
+        "name": "Nature's Blessing",
+        "description": "Call on nature to restore 25% of your maximum health.",
+        "mana_cost": 15,
+        "cooldown": 4,
+        "target": "self",
+        "effects": [
+            {"type": "heal", "percent_max_health": 25}
+        ]
+    },
+    "sneak_attack": {
+        "name": "Sneak Attack",
+        "description": "A quick strike from the shadows that hits harder than a normal attack.",
+        "mana_cost": 4,
+        "cooldown": 3,
+        "target": "opponent",
+        "effects": [
+            {"type": "damage", "power": 120, "attack_stat": "strength", "defence_stat": "fortitude"}
+        ]
+    },
+    "berserk": {
+        "name": "Berserk",
+        "description": "Fly into a rage: +50% strength but -25% fortitude for 3 rounds.",
+        "mana_cost": 3,
+        "cooldown": 4,
+        "target": "self",
+        "effects": [
+            {
+                "type": "apply_status",
+                "status_id": "berserk",
+                "name": "Berserk",
+                "duration": 3,
+                "modifiers": {"strength": 1.5, "fortitude": 0.75}
+            }
+        ]
+    }
+}
